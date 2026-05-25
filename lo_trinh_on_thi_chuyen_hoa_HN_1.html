@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lộ Trình Ôn Thi Chuyên Hóa Hà Nội</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #131929;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --accent: #e8a240;
+    --accent2: #4fc3f7;
+    --accent3: #a8d5a2;
+    --accent4: #f48fb1;
+    --text: #e8edf5;
+    --text-muted: #7a8ba0;
+    --gold: #f5c842;
+    --red: #ef5350;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0b0f1a 0%, #1a1040 50%, #0b1a2e 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(232,162,64,0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 30%, rgba(79,195,247,0.10) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,162,64,0.15);
+    border: 1px solid rgba(232,162,64,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #f5c842, #e8a240, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto 30px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 16px 30px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--surface2); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0b0f1a;
+    font-weight: 700;
+    border-color: var(--accent);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 36px 30px; max-width: 1050px; margin: 0 auto; }
+  .section.active { display: block; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  /* SCHOOL CARDS */
+  .school-group-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 14px;
+    margin-top: 28px;
+    padding-left: 4px;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .school-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 10px; }
+  .school-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .school-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+  .school-card .rank-badge {
+    position: absolute;
+    top: -10px; right: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .rank-s { background: rgba(245,200,66,0.2); color: var(--gold); border: 1px solid var(--gold); }
+  .rank-a { background: rgba(79,195,247,0.15); color: var(--accent2); border: 1px solid var(--accent2); }
+  .rank-b { background: rgba(168,213,162,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
+  .school-name {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .school-short {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .school-meta { display: flex; flex-direction: column; gap: 7px; }
+  .meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .meta-label { color: var(--text-muted); }
+  .meta-val { font-weight: 600; color: var(--text); }
+  .score-high { color: var(--red); }
+  .score-mid { color: var(--accent); }
+  .score-low { color: var(--accent3); }
+  .school-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .tag-so { background: rgba(168,213,162,0.15); color: var(--accent3); }
+  .tag-dh { background: rgba(244,143,177,0.15); color: var(--accent4); }
+
+  /* ROADMAP TIMELINE */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    border-radius: 2px;
+  }
+  .phase {
+    position: relative;
+    margin-bottom: 32px;
+    padding-left: 28px;
+  }
+  .phase::before {
+    content: '';
+    position: absolute;
+    left: -8px; top: 6px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--bg);
+  }
+  .phase-1::before { background: var(--accent); }
+  .phase-2::before { background: var(--accent2); }
+  .phase-3::before { background: var(--accent3); }
+  .phase-4::before { background: var(--accent4); }
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .phase-time {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .pt-1 { background: rgba(232,162,64,0.15); color: var(--accent); }
+  .pt-2 { background: rgba(79,195,247,0.15); color: var(--accent2); }
+  .pt-3 { background: rgba(168,213,162,0.15); color: var(--accent3); }
+  .pt-4 { background: rgba(244,143,177,0.15); color: var(--accent4); }
+  .phase-title-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .phase-body {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .phase-desc { color: var(--text-muted); font-size: 13.5px; margin-bottom: 14px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .topic-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .topic-item .topic-name { font-weight: 600; margin-bottom: 3px; color: var(--text); }
+  .topic-item .topic-note { color: var(--text-muted); font-size: 12px; }
+  .tip-box {
+    background: rgba(232,162,64,0.07);
+    border: 1px solid rgba(232,162,64,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #d4b470;
+  }
+  .tip-box strong { color: var(--accent); }
+
+  /* KNOWLEDGE MAP */
+  .kmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .kmap-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .kmap-header {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kh-1 { background: rgba(232,162,64,0.15); color: var(--accent); }
+  .kh-2 { background: rgba(79,195,247,0.15); color: var(--accent2); }
+  .kh-3 { background: rgba(168,213,162,0.15); color: var(--accent3); }
+  .kh-4 { background: rgba(244,143,177,0.15); color: var(--accent4); }
+  .kh-5 { background: rgba(200,180,255,0.15); color: #c9b8ff; }
+  .kh-6 { background: rgba(255,213,79,0.15); color: #ffd54f; }
+  .kmap-list { padding: 12px 16px; list-style: none; }
+  .kmap-list li {
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .kmap-list li:last-child { border-bottom: none; }
+  .kmap-list li::before { content: '→'; color: var(--text-muted); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
+  .priority-tag {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .p-hot { background: rgba(239,83,80,0.2); color: #ef5350; }
+  .p-mid { background: rgba(232,162,64,0.2); color: var(--accent); }
+
+  /* STRATEGY TABLE */
+  .strat-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .strat-table th {
+    background: var(--surface2);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 2px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .strat-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+  .strat-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .strat-table .focus { color: var(--accent2); font-weight: 600; }
+
+  /* PARENT GUIDE */
+  .parent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .parent-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .parent-card .pc-icon { font-size: 28px; margin-bottom: 10px; }
+  .parent-card .pc-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--text); }
+  .parent-card .pc-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.8; }
+  .parent-card .pc-body strong { color: var(--text); }
+  .warning-box {
+    background: rgba(239,83,80,0.08);
+    border: 1px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 13.5px;
+    color: #ffb3b3;
+  }
+  .warning-box strong { color: var(--red); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .check-box.checked { background: var(--accent3); border-color: var(--accent3); color: #0b1a12; }
+  .checklist li.done .check-text { text-decoration: line-through; color: var(--text-muted); }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Tài liệu định hướng 2026</div>
+  <h1>Lộ Trình Ôn Thi<br>Chuyên Hóa Hà Nội</h1>
+  <p>Dành cho học sinh lớp 8–9 và phụ huynh chuẩn bị chinh phục các trường THPT chuyên tại Hà Nội</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">6</span><span class="lbl">Trường có chuyên Hóa</span></div>
+    <div class="hero-stat"><span class="num">42.75</span><span class="lbl">Điểm chuẩn cao nhất (Ams)</span></div>
+    <div class="hero-stat"><span class="num">12-18</span><span class="lbl">Tháng ôn luyện lý tưởng</span></div>
+    <div class="hero-stat"><span class="num">150'</span><span class="lbl">Thời gian thi chuyên (ĐH)</span></div>
+  </div>
+</div>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('schools')">🏫 Các Trường Chuyên Hóa</button>
+  <button class="tab-btn" onclick="showTab('roadmap')">📅 Lộ Trình Ôn Tập</button>
+  <button class="tab-btn" onclick="showTab('knowledge')">🧪 Kiến Thức Cần Nắm</button>
+  <button class="tab-btn" onclick="showTab('strategy')">🎯 Chiến Lược Thi</button>
+  <button class="tab-btn" onclick="showTab('parents')">👨‍👩‍👧 Hướng Dẫn Phụ Huynh</button>
+  <button class="tab-btn" onclick="showTab('checklist')">✅ Checklist Chuẩn Bị</button>
+</nav>
+
+<!-- TAB 1: SCHOOLS -->
+<div id="tab-schools" class="section active">
+  <div class="section-title">Các Trường THPT Có Lớp Chuyên Hóa tại Hà Nội</div>
+  <div class="section-subtitle">Hà Nội hiện có 6 trường THPT có lớp chuyên Hóa, chia thành 2 nhóm: trường thuộc Sở GD&ĐT và trường thuộc đại học</div>
+
+  <div class="school-group-title">🏛 Trường chuyên trực thuộc Sở GD&ĐT Hà Nội — Thi chung một kỳ thi</div>
+  <div class="school-grid">
+    <div class="school-card">
+      <div class="rank-badge rank-s">Tier S</div>
+      <div class="school-name">THPT Chuyên Hà Nội – Amsterdam</div>
+      <div class="school-short">Chuyên Ams · Quận Cầu Giấy</div>
+      <div class="school-meta">
+        <div class="meta-row"><span class="meta-label">Điểm chuẩn Hóa 2025</span><span class="meta-val score-high">42.75 / 50</span></div>
+        <div class="meta-row"><span class="meta-label">Chỉ tiêu Hóa</span><span class="meta-val">~70 hs</span></div>
+        <div class="meta-row"><span class="meta-label">Thi</span><span class="meta-val">Cùng kỳ thi Sở</span></div>
+      </div>
+      <div class="school-tags"><span class="tag tag-so">Thuộc Sở</span></div>
+    </div>
+    <div class="school-card">
+      <div class="rank-badge rank-a">Tier A</div>
+      <div class="school-name">THPT Chuyên Chu Văn An</div>
+      <div class="school-short">Chuyên CVA · Quận Tây Hồ</div>
+      <div class="school-meta">
+        <div class="meta-row"><span class="meta-label">Điểm chuẩn Hóa 2025</span><span class="meta-val score-high">40.00 / 50</span></div>
+        <div class="meta-row"><span class="meta-label">Chỉ tiêu Hóa</span><span class="meta-val">~50 hs</span></div>
+        <div class="meta-row"><span class="meta-label">Thi</span><span class="meta-val">Cùng kỳ thi Sở</span></div>
+      </div>
+      <div class="school-tags"><span class="tag tag-so">Thuộc Sở</span></div>
+    </div>
+    <div class="school-card">
+      <div class="rank-badge rank-a">Tier A</div>
+      <div class="school-name">THPT Chuyên Nguyễn Huệ</div>
+      <div class="school-short">Chuyên Huệ · Hà Đông</div>
+      <div class="school-meta">
+        <div class="meta-row"><span class="meta-label">Điểm chuẩn Hóa 2025</span><span class="meta-val score-mid">38.25 / 50</span></div>
+        <div class="meta-row"><span class="meta-label">Chỉ tiêu Hóa</span><span class="meta-val">~60 hs</span></div>
+        <div class="meta-row"><span class="meta-label">Thi</span><span class="meta-val">Cùng kỳ thi Sở</span></div>
+      </div>
+      <div class="school-tags"><span class="tag tag-so">Thuộc Sở</span></div>
+    </div>
+    <div class="school-card">
+      <div class="rank-badge rank-b">Tier B</div>
+      <div class="school-name">THPT Chuyên Sơn Tây</div>
+      <div class="school-short">Chuyên Sơn Tây · Thị xã Sơn Tây</div>
+      <div class="school-meta">
+        <div class="meta-row"><span class="meta-label">Điểm chuẩn Hóa 2025</span><span class="meta-val score-low">31.50 / 50</span></div>
+        <div class="meta-row"><span class="meta-label">Chỉ tiêu Hóa</span><span class="meta-val">~35 hs</span></div>
+        <div class="meta-row"><span class="meta-label">Thi</span><span class="meta-val">Cùng kỳ thi Sở</span></div>
+      </div>
+      <div class="school-tags"><span class="tag tag-so">Thuộc Sở</span></div>
+    </div>
+  </div>
+
+  <div class="school-group-title">🎓 Trường chuyên trực thuộc Đại học — Thi riêng, đề độc lập, khó hơn</div>
+  <div class="school-grid">
+    <div class="school-card">
+      <div class="rank-badge rank-s">Tier S</div>
+      <div class="school-name">THPT Chuyên KHTN</div>
+      <div class="school-short">Thuộc ĐH Khoa học Tự nhiên – ĐHQG HN</div>
+      <div class="school-meta">
+        <div class="meta-row"><span class="meta-label">Thời gian thi chuyên</span><span class="meta-val">150 phút</span></div>
+        <div class="meta-row"><span class="meta-label">Chỉ tiêu Hóa</span><span class="meta-val">105 hs</span></div>
+        <div class="meta-row"><span class="meta-label">Thi</span><span class="meta-val">Đề riêng, thi 2 vòng</span></div>
+        <div class="meta-row"><span class="meta-label">Yêu cầu HK</span><span class="meta-val">Khá trở lên</span></div>
+      </div>
+      <div class="school-tags"><span class="tag tag-dh">Thuộc ĐH</span></div>
+    </div>
+    <div class="school-card">
+      <div class="rank-badge rank-s">Tier S</div>
+      <div class="school-name">THPT Chuyên ĐH Sư Phạm HN</div>
+      <div class="school-short">Thuộc Trường ĐH Sư Phạm Hà Nội</div>
+      <div class="school-meta">
+        <div class="meta-row"><span class="meta-label">Tỷ lệ chọi</span><span class="meta-val score-high">Cao nhất ~1/23</span></div>
+        <div class="meta-row"><span class="meta-label">Chỉ tiêu Hóa</span><span class="meta-val">70 hs</span></div>
+        <div class="meta-row"><span class="meta-label">Thi</span><span class="meta-val">Đề riêng, thi 2 vòng</span></div>
+        <div class="meta-row"><span class="meta-label">Yêu cầu HK</span><span class="meta-val">Khá trở lên</span></div>
+      </div>
+      <div class="school-tags"><span class="tag tag-dh">Thuộc ĐH</span></div>
+    </div>
+  </div>
+
+  <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-top: 20px; font-size: 13.5px;">
+    <strong style="color: var(--accent);">⚡ Điểm khác biệt quan trọng giữa 2 nhóm trường:</strong>
+    <table style="width:100%; margin-top: 12px; border-collapse: collapse;">
+      <tr style="font-size: 12px;">
+        <th style="text-align:left; padding: 8px; color: var(--text-muted); border-bottom: 1px solid var(--border);">Tiêu chí</th>
+        <th style="text-align:left; padding: 8px; color: var(--accent3); border-bottom: 1px solid var(--border);">Trường thuộc Sở</th>
+        <th style="text-align:left; padding: 8px; color: var(--accent4); border-bottom: 1px solid var(--border);">Trường thuộc ĐH</th>
+      </tr>
+      <tr>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-muted);">Kỳ thi</td>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04);">Chung 1 kỳ (tháng 6)</td>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04);">Thi riêng (tháng 5-6), 2 vòng</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-muted);">Đề thi</td>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04);">Chủ yếu chương trình lớp 9</td>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04);">Mức Olympic, tư duy cao</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-muted);">Thời gian thi Hóa</td>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04);">90–120 phút</td>
+        <td style="padding: 8px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04);">150 phút</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; font-size: 13px; color: var(--text-muted);">Hộ khẩu</td>
+        <td style="padding: 8px; font-size: 13px;">Yêu cầu HK Hà Nội</td>
+        <td style="padding: 8px; font-size: 13px;">Tự do toàn quốc</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 2: ROADMAP -->
+<div id="tab-roadmap" class="section">
+  <div class="section-title">Lộ Trình Ôn Luyện 12–18 Tháng</div>
+  <div class="section-subtitle">Phân theo giai đoạn từ lớp 8 đến khi thi — phù hợp cho học sinh bắt đầu sớm</div>
+
+  <div class="timeline">
+    <div class="phase phase-1">
+      <div class="phase-header">
+        <span class="phase-time pt-1">Giai đoạn 1</span>
+        <span class="phase-title-text">Nền Tảng & Định Hướng (Lớp 8 / Đầu lớp 9)</span>
+      </div>
+      <div class="phase-body">
+        <div class="phase-desc">Xây vững kiến thức cơ bản, phát hiện niềm yêu thích với Hóa học. Đây là giai đoạn quan trọng nhất — nền móng tốt sẽ quyết định toàn bộ quá trình sau.</div>
+        <div class="topic-grid">
+          <div class="topic-item"><div class="topic-name">Ôn tập Hóa lớp 8</div><div class="topic-note">Nguyên tử, liên kết, phương trình hóa học, mol</div></div>
+          <div class="topic-item"><div class="topic-name">Hóa học vô cơ cơ bản</div><div class="topic-note">Oxit, axit, bazơ, muối và các phản ứng</div></div>
+          <div class="topic-item"><div class="topic-name">Bảng tuần hoàn</div><div class="topic-note">Đọc hiểu, xu hướng tính chất các nguyên tố</div></div>
+          <div class="topic-item"><div class="topic-name">Phương trình ion</div><div class="topic-note">Bước đầu làm quen viết PT ion thu gọn</div></div>
+          <div class="topic-item"><div class="topic-name">Toán Hóa cơ bản</div><div class="topic-note">Tính theo PT, nồng độ, hiệu suất phản ứng</div></div>
+          <div class="topic-item"><div class="topic-name">Đọc sách nâng cao</div><div class="topic-note">SGK nâng cao lớp 8, sách bổ trợ cơ bản</div></div>
+        </div>
+        <div class="tip-box"><strong>💡 Mục tiêu:</strong> Vững chắc 100% kiến thức THCS cơ bản, yêu thích môn học, xây thói quen giải bài hàng ngày (30–45 phút/ngày)</div>
+      </div>
+    </div>
+
+    <div class="phase phase-2">
+      <div class="phase-header">
+        <span class="phase-time pt-2">Giai đoạn 2</span>
+        <span class="phase-title-text">Mở Rộng Kiến Thức (Học kỳ 1, Lớp 9)</span>
+      </div>
+      <div class="phase-body">
+        <div class="phase-desc">Học song song chương trình lớp 9 và nâng cao. Bắt đầu tiếp cận kiến thức THPT, làm quen đề thi chuyên các năm trước.</div>
+        <div class="topic-grid">
+          <div class="topic-item"><div class="topic-name">Kim loại & Phi kim</div><div class="topic-note">Tính chất, điều chế, ứng dụng đầy đủ</div></div>
+          <div class="topic-item"><div class="topic-name">Dung dịch & Nồng độ</div><div class="topic-note">Pha trộn, nồng độ mol, nồng độ phần trăm</div></div>
+          <div class="topic-item"><div class="topic-name">Hóa hữu cơ lớp 9</div><div class="topic-note">Hiđrocacbon, ancol, axit, este, chất béo</div></div>
+          <div class="topic-item"><div class="topic-name">Bắt đầu kiến thức THPT</div><div class="topic-note">Liên kết hóa học, cấu tạo phân tử nâng cao</div></div>
+          <div class="topic-item"><div class="topic-name">Cân bằng phản ứng</div><div class="topic-note">Bảo toàn electron, bảo toàn nguyên tố</div></div>
+          <div class="topic-item"><div class="topic-name">Đề thi cũ — khám phá</div><div class="topic-note">Xem đề 5 năm gần nhất, nhận biết dạng bài</div></div>
+        </div>
+        <div class="tip-box"><strong>💡 Mục tiêu:</strong> Hoàn thành chương trình Hóa 9, bắt đầu làm thử đề chuyên, hướng tới 60–70% điểm</div>
+      </div>
+    </div>
+
+    <div class="phase phase-3">
+      <div class="phase-header">
+        <span class="phase-time pt-3">Giai đoạn 3</span>
+        <span class="phase-title-text">Luyện Chuyên Sâu (Học kỳ 2, Lớp 9)</span>
+      </div>
+      <div class="phase-body">
+        <div class="phase-desc">Giai đoạn then chốt — học kiến thức nâng cao thực sự, luyện kỹ năng giải đề chuyên, phân biệt mục tiêu trường Sở vs trường ĐH.</div>
+        <div class="topic-grid">
+          <div class="topic-item"><div class="topic-name">Bảo toàn điện tích & khối lượng</div><div class="topic-note">Thành thạo toán bảo toàn đa dạng</div></div>
+          <div class="topic-item"><div class="topic-name">Phản ứng oxi hóa – khử</div><div class="topic-note">Lập phương trình, tính số oxi hóa</div></div>
+          <div class="topic-item"><div class="topic-name">Kim loại nâng cao</div><div class="topic-note">Fe, Al, Cu, kim loại kiềm – các phản ứng đặc biệt</div></div>
+          <div class="topic-item"><div class="topic-name">Phi kim nâng cao</div><div class="topic-note">Cl, S, N, P, C, Si và hợp chất</div></div>
+          <div class="topic-item"><div class="topic-name">Hữu cơ nâng cao</div><div class="topic-note">Danh pháp, đồng phân, tính chất nhóm chức</div></div>
+          <div class="topic-item"><div class="topic-name">Luyện đề chuyên</div><div class="topic-note">2–3 đề/tuần, phân tích lỗi sai, chữa kỹ</div></div>
+        </div>
+        <div class="tip-box"><strong>💡 Mục tiêu:</strong> Đạt 80%+ đề các trường Sở. Nếu nhắm trường ĐH: bắt đầu học kiến thức THPT lớp 10-11 song song</div>
+      </div>
+    </div>
+
+    <div class="phase phase-4">
+      <div class="phase-header">
+        <span class="phase-time pt-4">Giai đoạn 4</span>
+        <span class="phase-title-text">Nước Rút & Hoàn Thiện (2–3 tháng trước thi)</span>
+      </div>
+      <div class="phase-body">
+        <div class="phase-desc">Ổn định tâm lý, củng cố điểm yếu, thi thử nhiều, quản lý thời gian làm bài. Không học thêm kiến thức mới — chỉ deepening những gì đã biết.</div>
+        <div class="topic-grid">
+          <div class="topic-item"><div class="topic-name">Thi thử cường độ cao</div><div class="topic-note">4–5 đề/tuần, thi đúng giờ, đúng điều kiện</div></div>
+          <div class="topic-item"><div class="topic-name">Hệ thống hóa lỗi sai</div><div class="topic-note">Lập sổ lỗi, ôn lại từng dạng bài yếu</div></div>
+          <div class="topic-item"><div class="topic-name">Ôn thi Toán & Văn</div><div class="topic-note">Không bỏ lơ 2 môn thi bắt buộc (trường Sở)</div></div>
+          <div class="topic-item"><div class="topic-name">Ôn lý thuyết trọng tâm</div><div class="topic-note">Flashcard các phản ứng, quy tắc quan trọng</div></div>
+          <div class="topic-item"><div class="topic-name">Quản lý thời gian</div><div class="topic-note">Chiến thuật làm bài: dễ trước, khó sau</div></div>
+          <div class="topic-item"><div class="topic-name">Sức khỏe & Tâm lý</div><div class="topic-note">Ngủ đủ giấc, ăn uống tốt, giảm căng thẳng</div></div>
+        </div>
+        <div class="tip-box"><strong>💡 Mục tiêu:</strong> Ổn định phong độ, thi thử đạt mức mục tiêu liên tục. Vào phòng thi với tâm lý tự tin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: KNOWLEDGE -->
+<div id="tab-knowledge" class="section">
+  <div class="section-title">Bản Đồ Kiến Thức Hóa Chuyên</div>
+  <div class="section-subtitle">Các chủ đề trọng tâm thường xuất hiện trong đề thi chuyên Hóa tại Hà Nội</div>
+
+  <div class="kmap-grid">
+    <div class="kmap-card">
+      <div class="kmap-header kh-1">⚗️ Vô cơ — Kim loại</div>
+      <ul class="kmap-list">
+        <li>Kim loại kiềm, kiềm thổ <span class="priority-tag p-hot">HOT</span></li>
+        <li>Nhôm và hợp chất (Al, Al₂O₃, Al(OH)₃) <span class="priority-tag p-hot">HOT</span></li>
+        <li>Sắt và các oxit sắt <span class="priority-tag p-hot">HOT</span></li>
+        <li>Đồng, kẽm, bạc, chì</li>
+        <li>Phản ứng kim loại + axit, nước, muối</li>
+        <li>Dãy điện hóa kim loại</li>
+      </ul>
+    </div>
+    <div class="kmap-card">
+      <div class="kmap-header kh-2">🌊 Vô cơ — Phi kim & Axit</div>
+      <ul class="kmap-list">
+        <li>Clo và hợp chất (HCl, nước Clo, Clorua vôi) <span class="priority-tag p-hot">HOT</span></li>
+        <li>Lưu huỳnh (S, H₂S, SO₂, SO₃, H₂SO₄) <span class="priority-tag p-hot">HOT</span></li>
+        <li>Nitơ (N₂, NO, NO₂, HNO₃, muối nitrat) <span class="priority-tag p-hot">HOT</span></li>
+        <li>Phôtpho và H₃PO₄, phân bón</li>
+        <li>Cacbon, silic và hợp chất</li>
+        <li>Hidro, nước, ozon</li>
+      </ul>
+    </div>
+    <div class="kmap-card">
+      <div class="kmap-header kh-3">🧬 Hữu cơ cơ bản</div>
+      <ul class="kmap-list">
+        <li>Hiđrocacbon (ankan, anken, ankyn, benzen) <span class="priority-tag p-hot">HOT</span></li>
+        <li>Ancol, phenol, ete</li>
+        <li>Andehit, xeton, axit cacboxylic <span class="priority-tag p-hot">HOT</span></li>
+        <li>Este và phản ứng xà phòng hóa <span class="priority-tag p-mid">MID</span></li>
+        <li>Glucozơ, saccarozơ, tinh bột, xenlulozơ</li>
+        <li>Amin, aminoaxit, protein</li>
+      </ul>
+    </div>
+    <div class="kmap-card">
+      <div class="kmap-header kh-4">🔢 Toán Hóa — Kỹ năng tính</div>
+      <ul class="kmap-list">
+        <li>Bảo toàn khối lượng <span class="priority-tag p-hot">HOT</span></li>
+        <li>Bảo toàn electron (phản ứng oxi hóa khử) <span class="priority-tag p-hot">HOT</span></li>
+        <li>Bảo toàn điện tích trong dung dịch <span class="priority-tag p-hot">HOT</span></li>
+        <li>Tính nồng độ, pha trộn dung dịch <span class="priority-tag p-mid">MID</span></li>
+        <li>Tính theo phương trình, hỗn hợp</li>
+        <li>Biện luận, nhận dạng chất ẩn</li>
+      </ul>
+    </div>
+    <div class="kmap-card">
+      <div class="kmap-header kh-5">⚡ Điện hóa & Cân bằng (cho trường ĐH)</div>
+      <ul class="kmap-list">
+        <li>Pin điện hóa, điện phân <span class="priority-tag p-hot">HOT</span></li>
+        <li>Tốc độ phản ứng, cân bằng hóa học</li>
+        <li>pH dung dịch, axit-bazơ mạnh/yếu</li>
+        <li>Sự thủy phân của muối</li>
+        <li>Sự hòa tan, tích số tan Ksp</li>
+        <li>Phức chất cơ bản</li>
+      </ul>
+    </div>
+    <div class="kmap-card">
+      <div class="kmap-header kh-6">🧪 Thí nghiệm & Nhận biết</div>
+      <ul class="kmap-list">
+        <li>Nhận biết các ion trong dung dịch <span class="priority-tag p-hot">HOT</span></li>
+        <li>Nhận biết chất khí (CO₂, SO₂, NH₃, HCl...)</li>
+        <li>Phân biệt hợp chất hữu cơ <span class="priority-tag p-mid">MID</span></li>
+        <li>An toàn phòng thí nghiệm</li>
+        <li>Điều chế, tổng hợp chất</li>
+        <li>Bài tập thực nghiệm tư duy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px;">
+    <strong style="color: var(--accent);">📚 Tài liệu học tập tham khảo:</strong>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; font-size: 13px;">
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">📖 SGK Hóa học 8, 9 (cơ bản + nâng cao)</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">📖 SGK Hóa học 10, 11, 12 (học trước)</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">📖 Chuyên đề bồi dưỡng học sinh giỏi Hóa</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">📖 Đề thi HSG Hóa cấp tỉnh/thành phố</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">📖 Đề thi vào lớp 10 chuyên Hóa 5 năm gần nhất</div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">📖 Bài giải HSG hóa học Hà Nội (tham khảo)</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4: STRATEGY -->
+<div id="tab-strategy" class="section">
+  <div class="section-title">Chiến Lược Thi & Lên Kế Hoạch</div>
+  <div class="section-subtitle">Hướng dẫn chọn trường, xây chiến thuật thi phù hợp năng lực</div>
+
+  <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 24px;">
+    <strong style="color: var(--accent2); font-size: 15px;">🗺️ Ma trận chọn trường theo năng lực</strong>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 8px 0 16px;">Xác định vị trí hiện tại của học sinh để đặt mục tiêu phù hợp</p>
+    <table class="strat-table">
+      <thead>
+        <tr>
+          <th>Mức năng lực</th>
+          <th>Trường nên nhắm</th>
+          <th>Chiến lược</th>
+          <th>Điểm mục tiêu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>⭐⭐⭐⭐⭐<br><small style="color: var(--text-muted);">HSG tỉnh/thành, top lớp chuyên</small></td>
+          <td class="focus">KHTN + Sư Phạm + Ams</td>
+          <td>Nhắm 2-3 trường ĐH, coi trường Sở là backup</td>
+          <td>≥ 85% đề chuyên ĐH</td>
+        </tr>
+        <tr>
+          <td>⭐⭐⭐⭐<br><small style="color: var(--text-muted);">Học sinh giỏi Hóa cấp trường/quận</small></td>
+          <td class="focus">Ams / CVA + KHTN</td>
+          <td>Thi KHTN với kỳ vọng thấp, tập trung chinh phục Ams/CVA</td>
+          <td>≥ 40/50 (Ams), ≥ 38/50 (CVA)</td>
+        </tr>
+        <tr>
+          <td>⭐⭐⭐<br><small style="color: var(--text-muted);">Học sinh giỏi Hóa cấp trường</small></td>
+          <td class="focus">CVA / Nguyễn Huệ</td>
+          <td>Tập trung thi kỳ thi Sở, ôn chương trình chuẩn + nâng cao</td>
+          <td>38–40/50</td>
+        </tr>
+        <tr>
+          <td>⭐⭐<br><small style="color: var(--text-muted);">Yêu thích Hóa, cần phát triển thêm</small></td>
+          <td class="focus">Nguyễn Huệ / Sơn Tây</td>
+          <td>Ôn kỹ chương trình chuẩn, làm nhiều bài tập dạng cơ bản-trung bình</td>
+          <td>32–38/50</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 24px;">
+    <strong style="color: var(--accent2); font-size: 15px;">⏱️ Chiến thuật làm bài trong phòng thi</strong>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 14px;">
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+        <div style="font-weight: 700; margin-bottom: 6px; color: var(--accent);">Bước 1 — Đọc toàn bộ đề (5 phút)</div>
+        <div style="font-size: 13px; color: var(--text-muted);">Đánh dấu bài dễ/trung bình/khó, phân bổ thời gian, bắt đầu từ bài dễ nhất</div>
+      </div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+        <div style="font-weight: 700; margin-bottom: 6px; color: var(--accent2);">Bước 2 — Giải dễ trước (60% thời gian)</div>
+        <div style="font-size: 13px; color: var(--text-muted);">Đảm bảo ăn chắc điểm các bài quen thuộc, không sa đà vào một bài khó</div>
+      </div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+        <div style="font-weight: 700; margin-bottom: 6px; color: var(--accent3);">Bước 3 — Tấn công bài khó (30%)</div>
+        <div style="font-size: 13px; color: var(--text-muted);">Thử từng phần, không để trắng. Một bước đúng vẫn có điểm</div>
+      </div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+        <div style="font-weight: 700; margin-bottom: 6px; color: var(--accent4);">Bước 4 — Kiểm tra lại (10%)</div>
+        <div style="font-size: 13px; color: var(--text-muted);">Kiểm tra đơn vị, dấu bằng, cân bằng phương trình, lỗi tính toán</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+    <strong style="color: var(--accent2); font-size: 15px;">📆 Timeline nộp hồ sơ & lịch thi (tham khảo năm 2026)</strong>
+    <div style="margin-top: 14px; font-size: 13.5px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 10px; background: var(--surface); border-radius: 8px;">
+          <span style="color: var(--accent4); font-weight: 700; min-width: 80px;">Tháng 3–4</span>
+          <span>Các trường ĐH (KHTN, Sư Phạm) công bố kế hoạch tuyển sinh, mở đăng ký hồ sơ</span>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 10px; background: var(--surface); border-radius: 8px;">
+          <span style="color: var(--accent); font-weight: 700; min-width: 80px;">Tháng 4–5</span>
+          <span>Sở GD&ĐT HN mở đăng ký hồ sơ vào 4 trường chuyên Sở. Học sinh đăng ký tối đa 2 trường</span>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 10px; background: var(--surface); border-radius: 8px;">
+          <span style="color: var(--accent3); font-weight: 700; min-width: 80px;">Tháng 5</span>
+          <span>Thi vào các trường ĐH (KHTN, Sư Phạm thi vòng 1, vòng 2). Kiểm tra năng lực khảo sát</span>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 10px; background: var(--surface); border-radius: 8px;">
+          <span style="color: var(--accent2); font-weight: 700; min-width: 80px;">Đầu tháng 6</span>
+          <span>Thi vào 4 trường chuyên thuộc Sở (thi chung, 2 ngày: môn cơ bản + môn chuyên)</span>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start; padding: 10px; background: var(--surface); border-radius: 8px;">
+          <span style="color: var(--gold); font-weight: 700; min-width: 80px;">Tháng 7</span>
+          <span>Công bố điểm thi và điểm chuẩn toàn bộ các trường chuyên</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: PARENTS -->
+<div id="tab-parents" class="section">
+  <div class="section-title">Hướng Dẫn Dành Cho Phụ Huynh</div>
+  <div class="section-subtitle">Cách đồng hành, hỗ trợ và tránh những sai lầm phổ biến trong quá trình ôn thi</div>
+
+  <div class="parent-grid">
+    <div class="parent-card">
+      <div class="pc-icon">🎯</div>
+      <div class="pc-title">Đặt Mục Tiêu Thực Tế</div>
+      <div class="pc-body">
+        Hãy đánh giá <strong>năng lực thực sự</strong> của con, không so sánh với con nhà người khác. Chuyên Hóa tại Ams cần mức độ rất cao — hãy chọn đúng mục tiêu để con không bị tổn thương tâm lý nếu không đậu trường đỉnh. <strong>Mọi trường chuyên đều đáng tự hào.</strong>
+      </div>
+    </div>
+    <div class="parent-card">
+      <div class="pc-icon">📚</div>
+      <div class="pc-title">Lên Kế Hoạch Học Tập</div>
+      <div class="pc-body">
+        Cùng con xây <strong>lịch học hàng tuần</strong> hợp lý: Hóa chuyên 5–7 tiếng/tuần, Toán và Văn 3–4 tiếng/tuần, giải lao và thể thao đầy đủ. Tránh ôn dồn dập vào giai đoạn cuối — hiệu quả rất thấp, dễ kiệt sức.
+      </div>
+    </div>
+    <div class="parent-card">
+      <div class="pc-icon">💼</div>
+      <div class="pc-title">Chọn Lớp & Gia Sư Phù Hợp</div>
+      <div class="pc-body">
+        Ưu tiên <strong>thầy cô có kinh nghiệm luyện chuyên Hóa</strong>, biết đặc thù đề thi từng trường. Nếu con học lớp chuyên ở trung tâm, kiểm tra xem giáo viên có thực sự dạy được kiến thức nâng cao không. <strong>Chất lượng hơn số lượng lớp học thêm.</strong>
+      </div>
+    </div>
+    <div class="parent-card">
+      <div class="pc-icon">🧠</div>
+      <div class="pc-title">Hỗ Trợ Tâm Lý & Sức Khỏe</div>
+      <div class="pc-body">
+        Đây là kỳ thi quan trọng nhưng <strong>không phải tất cả cuộc đời</strong>. Đảm bảo con ngủ đủ 8 tiếng, ăn đủ chất, có thời gian giải trí. Tránh tạo áp lực quá lớn — stress kéo dài làm giảm khả năng ghi nhớ và tập trung.
+      </div>
+    </div>
+    <div class="parent-card">
+      <div class="pc-icon">📝</div>
+      <div class="pc-title">Theo Dõi Hồ Sơ & Thủ Tục</div>
+      <div class="pc-body">
+        Đọc kỹ thông báo tuyển sinh chính thức từng trường. Chú ý điều kiện hộ khẩu (trường Sở), học bạ, đơn xin học. Trường chuyên ĐH không yêu cầu HK Hà Nội — <strong>học sinh tỉnh có thể thi.</strong> Nộp hồ sơ đúng hạn là tối quan trọng.
+      </div>
+    </div>
+    <div class="parent-card">
+      <div class="pc-icon">💰</div>
+      <div class="pc-title">Chuẩn Bị Chi Phí</div>
+      <div class="pc-body">
+        Chi phí ôn thi chuyên Hóa tại Hà Nội dao động khá rộng. Lớp luyện thi chuyên: <strong>1–3 triệu/tháng</strong> tùy trung tâm. Gia sư 1-1 chất lượng cao: <strong>3–8 triệu/tháng.</strong> Mua sách tài liệu, đề thi: 500k–1.5 triệu. Lên ngân sách rõ ràng từ sớm.
+      </div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠️ Những sai lầm phổ biến phụ huynh cần tránh:</strong>
+    <ul style="margin-top: 10px; padding-left: 16px; line-height: 2;">
+      <li>Ép con học quá nhiều, không có thời gian nghỉ ngơi → kiệt sức trước kỳ thi</li>
+      <li>Đăng ký quá nhiều lớp học thêm cùng lúc → mất thời gian tự học và ôn luyện</li>
+      <li>So sánh con với bạn bè → gây mất tự tin, lo lắng, giảm động lực</li>
+      <li>Không tìm hiểu kỹ đặc thù đề từng trường → ôn sai trọng tâm</li>
+      <li>Bỏ qua môn Toán/Văn để dồn vào Hóa → mất điểm các môn bắt buộc (trường Sở)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TAB 6: CHECKLIST -->
+<div id="tab-checklist" class="section">
+  <div class="section-title">Checklist Chuẩn Bị Toàn Diện</div>
+  <div class="section-subtitle">Đánh dấu từng mục để theo dõi tiến độ chuẩn bị của con — click để đánh dấu hoàn thành</div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+    <div>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 700; margin-bottom: 12px; border-left: 3px solid var(--accent); padding-left: 10px;">📚 Kiến Thức & Kỹ Năng</div>
+      <ul class="checklist" id="cl-1">
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Hoàn thành toàn bộ kiến thức Hóa 9 (cơ bản + nâng cao)</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Thành thạo các dạng toán bảo toàn (khối lượng, electron, điện tích)</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Nắm vững phản ứng oxi hóa – khử và cân bằng phương trình</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Thuộc và hiểu bảng tuần hoàn, xu hướng tính chất</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Ôn hết các phản ứng quan trọng của kim loại và phi kim</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Nắm hóa hữu cơ cơ bản: hiđrocacbon, nhóm chức chính</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">(Nếu thi trường ĐH) Học thêm kiến thức THPT lớp 10-11</div></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent2); font-weight: 700; margin-bottom: 12px; border-left: 3px solid var(--accent2); padding-left: 10px;">📝 Luyện Đề & Thực Chiến</div>
+      <ul class="checklist">
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Giải ít nhất 10 đề thi chuyên Hóa Hà Nội các năm trước</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Thi thử đúng giờ, đúng điều kiện ít nhất 5 lần</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Lập sổ tay lỗi sai và ôn lại có hệ thống</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Luyện kỹ năng trình bày bài, viết đẹp, rõ ràng</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Đạt điểm mục tiêu ổn định qua 3 lần thi thử liên tiếp</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Ôn và luyện đề môn Toán + Văn (cho kỳ thi Sở)</div></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent3); font-weight: 700; margin-bottom: 12px; border-left: 3px solid var(--accent3); padding-left: 10px;">🗂️ Hồ Sơ & Thủ Tục</div>
+      <ul class="checklist">
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Tra cứu điều kiện, hạn nộp hồ sơ của từng trường mục tiêu</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Chuẩn bị học bạ THCS (đầy đủ, đóng dấu, xác nhận)</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Chuẩn bị ảnh thẻ đúng quy cách, giấy khai sinh</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Kiểm tra điều kiện hộ khẩu (nếu thi trường Sở)</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Đăng ký hồ sơ dự thi đúng hạn (chú ý: trường ĐH mở sớm hơn)</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Nhận thẻ dự thi, kiểm tra thông tin chính xác</div></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent4); font-weight: 700; margin-bottom: 12px; border-left: 3px solid var(--accent4); padding-left: 10px;">💪 Sức Khỏe & Tâm Lý</div>
+      <ul class="checklist">
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Duy trì thói quen ngủ đúng giờ, đủ 8 tiếng</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Tập thể dục ít nhất 3 lần/tuần, giải phóng căng thẳng</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Không học dồn đêm khuya trong giai đoạn nước rút</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Chuẩn bị tâm lý: đã làm hết sức là thành công</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Trước ngày thi: đi ngủ sớm, không ôn bài đêm muộn</div></li>
+        <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Chuẩn bị dụng cụ thi đầy đủ (bút, thước, máy tính cầm tay)</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Tài liệu tổng hợp thông tin tuyển sinh 2025–2026 · Điểm chuẩn tham khảo từ Sở GD&ĐT Hà Nội<br>
+  Học sinh nên theo dõi thông báo chính thức từng trường để cập nhật thông tin mới nhất
+</footer>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    if (el.classList.contains('checked')) el.textContent = '✓';
+    else el.textContent = '';
+    const li = el.closest('li');
+    li.classList.toggle('done');
+  }
+</script>
+</body>
+</html>
